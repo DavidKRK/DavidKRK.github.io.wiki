@@ -3,13 +3,15 @@
 ## Pages
 
 - `shop.html` : page boutique du site.
-- `stats.html` : page de statistiques.
+- `stats.html` : tableau de bord de statistiques, protégé par un mot de passe.
 
-## Statistiques
+## Fonctionnement de `stats.html`
 
-Les fonctions Netlify `track` et `stats` gèrent les données de visites, stockées dans la table `pageViews` (voir [Base de données](Base-de-donnees)).
+- La page demande une connexion, puis appelle l'API `/api/stats` sur le site Netlify (30 jours par défaut).
+- La réponse affiche les visiteurs, les pages vues, le ratio et les visiteurs en direct.
+- Le mot de passe est la variable `STATS_PASSWORD`, à configurer dans Netlify. Ne jamais l'écrire dans le dépôt.
 
-Point à vérifier : `stats.html` n'appelle pas directement les fonctions Netlify. Le lien entre cette page et les données reste à confirmer avant de documenter le fonctionnement complet.
+Les données proviennent de la table `pageViews` (voir [Base de données](Base-de-donnees)) et des fonctions `track` et `stats` (voir [Hébergement Netlify](Hebergement-Netlify)).
 
 ## Modifier une page
 

@@ -7,9 +7,9 @@ Le site dispose d'une partie hébergée sur Netlify, en complément de GitHub Pa
 Le dossier `netlify/functions/` contient :
 
 - `track.mts` : enregistrement des visites ;
-- `stats.mts` : lecture des statistiques.
+- `stats.mts` : lecture des statistiques, appelée par `stats.html` via `/api/stats`.
 
-Les données sont dans la base décrite sur [Base de données](Base-de-donnees).
+Les données sont dans la base décrite sur [Base de données](Base-de-donnees). L'URL de l'API est codée en dur dans `stats.html` : la modifier si le site Netlify change.
 
 ## Configuration
 

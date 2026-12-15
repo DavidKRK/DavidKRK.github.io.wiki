@@ -1,21 +1,19 @@
 # Mises à jour de dépendances
 
+## Dependabot
+
+Les mises à jour sont proposées par **Dependabot** (configuration : `.github/dependabot.yml`) :
+
+- écosystèmes : `github-actions` et `npm` ;
+- planification : chaque lundi à 09 h (Europe/Paris) ;
+- les PR portent le préfixe `chore(deps):`.
+
 ## Renovate
 
-Le fichier `renovate.json` configure Renovate :
-
-- planification : avant 9 h le lundi ;
-- pas de fusion automatique ;
-- au plus 3 PR ouvertes à la fois, et 1 PR par heure ;
-- les PR portent les labels `dependencies`, avec `dev` ou `production` selon le type ;
-- les mises à jour de `.github/` sont ignorées.
-
-## Attention
-
-Le README indique une mise à jour « chaque lundi à 10 h » via PR. Cet horaire ne correspond pas à la planification de `renovate.json` (avant 9 h). Vérifier quel outil crée ces PR avant de modifier l'un ou l'autre.
+Le fichier `renovate.json` est présent, mais aucune PR Renovate n'a été trouvée récemment. Renovate semble donc inactif. Décider s'il faut le supprimer ou l'activer, pour éviter deux outils concurrents.
 
 ## Procédure
 
-1. Relire chaque PR : aucune fusion automatique n'est activée.
-2. Lancer `npm ci` puis `npm run build` pour les changements du pipeline Node.
+1. Relire chaque PR : les fusions ne sont pas automatiques.
+2. Pour les changements du pipeline Node, lancer `npm ci` puis `npm run build`.
 3. Fusionner une PR à la fois, pour isoler les régressions.
